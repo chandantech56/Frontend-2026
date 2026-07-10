@@ -1,0 +1,83 @@
+/* पूरी स्क्रीन को डार्क और सेंटर करने के लिए */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #050505; /* डार्क बैकग्राउंड जिससे नियॉन चमके */
+    overflow: hidden;
+}
+
+/* स्फीयर का बेस कंटेनर */
+.sphere-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    filter: blur(5px) contrast(15); /* जेली और लिक्विड इफ़ेक्ट का सीक्रेट */
+    background: #050505;
+}
+
+/* सभी लेयर्स की कॉमन प्रॉपर्टीज */
+.sphere {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    opacity: 0.8;
+}
+
+/* पहली लेयर: सायन (Cyan) नियॉन ग्लो */
+.layer-1 {
+    background: radial-gradient(circle at 30% 30%, #00f2fe, transparent 70%);
+    box-shadow: inset 0 0 50px #00f2fe, 0 0 50px #00f2fe;
+    animation: morphing 8s ease-in-out infinite alternate, spin 10s linear infinite;
+}
+
+/* दूसरी लेयर: मैजेंटा (Magenta) नियॉन ग्लो */
+.layer-2 {
+    background: radial-gradient(circle at 70% 70%, #4facfe, transparent 70%);
+    box-shadow: inset 0 0 50px #ff0844, 0 0 60px #ff0844;
+    animation: morphing 12s ease-in-out infinite alternate-reverse, spin 15s linear infinite reverse;
+}
+
+/* तीसरी लेयर: पर्पल/गोल्डन मिक्स शेड जो 3D लुक देगा */
+.layer-3 {
+    background: radial-gradient(circle at 50% 20%, #f12711, transparent 60%);
+    box-shadow: inset 0 0 40px #f5af19, 0 0 40px #f5af19;
+    animation: morphing 10s ease-in-out infinite alternate, spin 8s linear infinite;
+}
+
+/* मॉर्फिंग (आकार बदलने) का असली जादू - border-radius के साथ */
+@keyframes morphing {
+    0% {
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    }
+    25% {
+        border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
+    }
+    50% {
+        border-radius: 30% 70% 61% 39% / 37% 63% 37% 63%;
+    }
+    75% {
+        border-radius: 55% 45% 40% 60% / 50% 50% 50% 50%;
+    }
+    100% {
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    }
+}
+
+/* 3D रोटेशन इफ़ेक्ट के लिए */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg) scale(0.95);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(360deg) scale(0.95);
+    }
+}
